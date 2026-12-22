@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eli Cristobal — I ship AI products end to end</title>
-<meta name="description" content="Eli Cristobal is a solo founder shipping AI-powered SaaS products end to end: Title22, Tello, Tello Staff, EC Rental Property Management, OwnSite, Thelo, SecondRail.">
+<meta name="description" content="Eli Cristobal is a solo founder shipping AI-powered SaaS products end to end: Title22, Tello, Tello Staff, EC Rental Property Management, OwnSite, Thelo, SecondRail, CareTax, TheJudgy.">
 <meta property="og:title" content="Eli Cristobal — I ship AI products end to end">
-<meta property="og:description" content="Solo founder of RunP8. Seven live AI products. Idea → production, no handoffs.">
+<meta property="og:description" content="Solo founder of RunP8. Nine live AI products. Idea → production, no handoffs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runp8.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -170,6 +170,10 @@
     opacity:0;transform:translateX(-6px);transition:all .18s ease;
   }
   .card:hover .go,.card:focus-visible .go{opacity:1;transform:translateX(0)}
+  .card .stretch{position:absolute;inset:0;z-index:1}
+  .card div.card-links, .card .domain:has(a){position:relative;z-index:2;width:fit-content}
+  .card .domain a{color:inherit;display:inline-block;padding:6px 0}
+  .card:focus-within{border-color:rgba(63,214,176,.5)}
   .card .domain{
     font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--mist);
     opacity:.75;margin-top:10px;display:block;
@@ -248,25 +252,66 @@
     font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--mist);opacity:.7;
   }
   footer a{color:var(--mist)}
+
+  /* ---- motion layer ---- */
+  .dots{display:inline-flex;gap:5px;padding:4px 0}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--live)}
+  #stars{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+  @property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @media (prefers-reduced-motion:no-preference){
+    h1 em{
+      background:linear-gradient(100deg,var(--live) 20%,#8ad8ff 40%,var(--amber) 55%,var(--live) 75%);
+      background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:shine 6s linear infinite;
+    }
+    @keyframes shine{to{background-position:-250% 0}}
+    h1 .w{display:inline-block;opacity:0;animation:word .8s cubic-bezier(.2,.8,.2,1) forwards}
+    @keyframes word{from{opacity:0;translate:0 .5em;filter:blur(10px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+    a.card::after,div.card.card-split::after{
+      content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+      background:conic-gradient(from var(--spin),transparent 0 70%,var(--live) 85%,var(--amber) 92%,transparent 100%);
+      -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;mask-composite:exclude;
+      animation:orbit 5s linear infinite;
+    }
+    @keyframes orbit{to{--spin:360deg}}
+    .dots i{animation:hop 1s ease-in-out infinite}
+    .dots i:nth-child(2){animation-delay:.15s}
+    .dots i:nth-child(3){animation-delay:.3s}
+    @keyframes hop{30%{translate:0 -6px}}
+    .msg{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+    @keyframes pop{from{opacity:0;scale:.85;translate:0 10px}}
+    @supports (animation-timeline:view()){
+      #work .card{animation:card-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+      @keyframes card-in{from{scale:.88;rotate:x 18deg}to{scale:1;rotate:x 0deg}}
+      .progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:9;transform-origin:left;
+        background:linear-gradient(90deg,var(--live),var(--amber));
+        animation:grow linear both;animation-timeline:scroll(root)}
+      @keyframes grow{from{scale:0 1}to{scale:1 1}}
+    }
+  }
 </style>
 </head>
 <body>
 
 <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
 
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+
 <div class="wrap">
 
   <header>
-    <div class="rise status-strip"><span class="dot"></span>7 PRODUCTS · LIVE &amp; IN PROGRESS</div>
+    <div class="rise status-strip"><span class="dot"></span>9 PRODUCTS · LIVE &amp; IN PROGRESS</div>
     <h1 class="rise">I ship AI products <em>end to end.</em></h1>
     <p class="rise lede">I'm Eli Cristobal — AI Product Engineer and Founder building production software for real-world operations. I design, build, deploy, and improve AI-powered products end to end across healthcare, compliance, and property management. No PM, no designer, no architect — just idea → production. Everything below is live. Some are finished, some are still being finished, and the badge on each card says which. Tap anything.</p>
     <div class="rise hero-actions">
       <a class="btn btn-primary" href="#work">See what I've shipped ↓</a>
-      <a class="btn btn-amber" href="#interview">Ask Nosy about me ↓</a>
+      <a class="btn btn-amber" href="#interview">Ask Tello about me ↓</a>
       <a class="btn btn-ghost" href="#connect">Resume &amp; contact ↓</a>
     </div>
     <div class="rise stats">
-      <div class="stat"><b data-count="7">0</b><span>Products live</span></div>
+      <div class="stat"><b data-count="9">0</b><span>Products live</span></div>
       <div class="stat"><b data-count="30" data-suffix="+">0</b><span>GitHub repos</span></div>
       <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Built solo</span></div>
     </div>
@@ -276,16 +321,17 @@
     <div class="sec-label rise">Shipped &amp; running</div>
     <div class="grid">
 
-      <a class="card rise" href="https://title22.app" target="_blank" rel="noopener">
+      <div class="card card-split rise">
+        <a class="stretch" href="https://title22.app" target="_blank" rel="noopener" aria-label="Open title22.app"></a>
         <div class="card-top">
           <h3>Title22</h3>
           <span class="live-badge"><span class="dot"></span>LIVE</span>
         </div>
         <p>AI compliance assistant for California residential care facilities. Built hand-in-hand with a working RCFE administrator.</p>
         <div class="tagrow"><span class="tag">Claude AI</span><span class="tag">Stripe</span><span class="tag">RBAC</span></div>
-        <span class="domain">title22.app · title-22.com</span>
+        <span class="domain"><a href="https://title22.app" target="_blank" rel="noopener">title22.app</a> · <a href="https://title-22.com/" target="_blank" rel="noopener">title-22.com</a></span>
         <span class="go">open →</span>
-      </a>
+      </div>
 
       <a class="card rise" href="https://tello.live" target="_blank" rel="noopener">
         <div class="card-top">
@@ -314,23 +360,24 @@
           <h3>EC Rental Property Management</h3>
           <span class="live-badge"><span class="dot"></span>LIVE</span>
         </div>
-        <p>Landlord software with its own AI assistant, Tello, plus hands-on rental inspections in Fresno and Clovis.</p>
+        <p>Landlord software with its own AI assistant, Tello, plus AI-assisted remote property inspections.</p>
         <div class="tagrow"><span class="tag">Claude AI</span><span class="tag">Cloudflare Workers</span></div>
         <span class="domain">ecrentalpm.com</span>
         <span class="go">open →</span>
       </a>
 
 
-      <a class="card rise" href="https://ownsite.app" target="_blank" rel="noopener">
+      <div class="card card-split rise">
+        <a class="stretch" href="https://ownsite.app" target="_blank" rel="noopener" aria-label="Open ownsite.app"></a>
         <div class="card-top">
           <h3>OwnSite</h3>
           <span class="live-badge beta"><span class="dot"></span>LIVE BETA</span>
         </div>
-        <p>Barry-X, an AI website builder with a promise: you own your code. No lock-in, no hostage subscriptions.</p>
+        <p>An AI website builder with a promise: you own your code. No lock-in, no hostage subscriptions.</p>
         <div class="tagrow"><span class="tag">AI builder</span><span class="tag">Stripe</span><span class="tag">Model fallback</span></div>
-        <span class="domain">ownsite.app</span>
+        <span class="domain"><a href="https://ownsite.app" target="_blank" rel="noopener">ownsite.app</a> · <a href="https://tello.live/build" target="_blank" rel="noopener">tello.live/build</a></span>
         <span class="go">open →</span>
-      </a>
+      </div>
 
       <a class="card rise" href="https://thelo.fyi" target="_blank" rel="noopener">
         <div class="card-top">
@@ -354,6 +401,27 @@
         <span class="go">open →</span>
       </a>
 
+      <a class="card rise" href="https://tax.tello.live/" target="_blank" rel="noopener">
+        <div class="card-top">
+          <h3>CareTax</h3>
+          <span class="live-badge beta"><span class="dot"></span>LIVE BETA</span>
+        </div>
+        <p>Tax help for caregivers: scan receipts, track income, expenses and miles, then follow step-by-step guidance to file yourself. Not tax advice.</p>
+        <div class="tagrow"><span class="tag">Receipt scan</span><span class="tag">Multilingual</span></div>
+        <span class="domain">tax.tello.live</span>
+        <span class="go">open →</span>
+      </a>
+
+      <a class="card rise" href="https://thejudgy.com" target="_blank" rel="noopener">
+        <div class="card-top">
+          <h3>TheJudgy</h3>
+          <span class="live-badge"><span class="dot"></span>LIVE</span>
+        </div>
+        <p>Describe your situation and an AI character gives a blunt verdict. For entertainment, not professional advice.</p>
+        <div class="tagrow"><span class="tag">AI chat</span><span class="tag">Stripe</span></div>
+        <span class="domain">thejudgy.com</span>
+        <span class="go">open →</span>
+      </a>
 
     </div>
   </section>
@@ -407,16 +475,16 @@
   </section>
 
   <section id="interview">
-    <div class="sec-label rise">Meet Nosy — my AI</div>
+    <div class="sec-label rise">Meet Tello — my AI</div>
     <div class="card rise" style="cursor:default">
       <div class="card-top">
-        <h3>Nosy — ask me anything about Eli</h3>
+        <h3>Tello — ask me anything about Eli</h3>
         <span class="live-badge"><span class="dot"></span>LIVE</span>
       </div>
-      <p>Ask Nosy about my work. She's an AI assistant trained on my verified work history, products, and technical experience — and she's dying to tell you everything, but only true things, straight from my real work history. Recruiter? Start here at 2am.</p>
+      <p>Ask Tello about my work. She's an AI assistant trained on my verified work history, products, and technical experience — and she's dying to tell you everything, but only true things, straight from my real work history. Recruiter? Start here at 2am.</p>
       <div class="chat-box">
         <div class="chat-log" id="chatLog">
-          <div class="msg ai">Well hello! I'm Nosy, and I know everything about Eli worth knowing. Go on, ask — I've been DYING to tell someone.</div>
+          <div class="msg ai">Well hello! I'm Tello, and I know everything about Eli worth knowing. Go on, ask — I've been DYING to tell someone.</div>
         </div>
         <div class="chat-hints">
           <button class="hint" type="button">What's the hardest bug he's fixed?</button>
@@ -424,7 +492,7 @@
           <button class="hint" type="button">What's his tech stack?</button>
         </div>
         <div class="chat-row">
-          <input id="chatInput" type="text" maxlength="500" placeholder="Go ahead, be nosy..." autocomplete="off">
+          <input id="chatInput" type="text" maxlength="500" placeholder="Go ahead, ask me..." autocomplete="off">
           <button id="chatSend" type="button">Ask</button>
         </div>
       </div>
@@ -498,6 +566,52 @@
     counters.forEach(runCounter);
   }
 
+  // Headline words arrive one by one
+  if (!reduced) {
+    var h1 = document.querySelector('h1'), n = 0;
+    Array.prototype.slice.call(h1.childNodes).forEach(function(node){
+      if (node.nodeType !== 3) { node.style.opacity = 0; node.style.animation = 'word .8s ' + (n++ * 0.09) + 's forwards, shine 6s linear infinite'; node.style.display = 'inline-block'; return; }
+      var frag = document.createDocumentFragment();
+      node.textContent.split(/(\s+)/).forEach(function(part){
+        if (!part.trim()) { frag.appendChild(document.createTextNode(part)); return; }
+        var w = document.createElement('span'); w.className = 'w'; w.textContent = part;
+        w.style.animationDelay = (n++ * 0.09) + 's'; frag.appendChild(w);
+      });
+      h1.replaceChild(frag, node);
+    });
+  }
+
+  // Constellation background that leans toward the finger or cursor
+  var cv = document.getElementById('stars'), cx = cv.getContext('2d');
+  if (!reduced && cx) {
+    var W, H, pts = [], px = -999, py = -999;
+    function size(){
+      var d = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0);
+    }
+    size(); window.addEventListener('resize', size);
+    for (var i = 0; i < (window.innerWidth < 700 ? 40 : 90); i++)
+      pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.25, vy:(Math.random()-.5)*.25});
+    window.addEventListener('pointermove', function(e){ px = e.clientX; py = e.clientY; }, {passive:true});
+    function line(a, bx, by, max, rgb){
+      var dist = Math.hypot(a.x - bx, a.y - by);
+      if (dist > max) return;
+      cx.strokeStyle = 'rgba(' + rgb + ',' + (0.3 * (1 - dist / max)) + ')';
+      cx.beginPath(); cx.moveTo(a.x, a.y); cx.lineTo(bx, by); cx.stroke();
+    }
+    (function draw(){
+      cx.clearRect(0, 0, W, H);
+      pts.forEach(function(p, i){
+        p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H;
+        cx.fillStyle = 'rgba(159,178,196,.6)'; cx.fillRect(p.x, p.y, 1.6, 1.6);
+        for (var j = i + 1; j < pts.length; j++) line(p, pts[j].x, pts[j].y, 110, '159,178,196');
+        line(p, px, py, 170, '63,214,176');
+      });
+      requestAnimationFrame(draw);
+    })();
+  }
+
   // Cursor glow on cards (desktop only)
   if (window.matchMedia('(hover: hover)').matches) {
     document.querySelectorAll('.card').forEach(function(card){
@@ -531,7 +645,9 @@
     busy = true; sendBtn.disabled = true;
     addMsg(q, 'user');
     input.value = '';
-    var thinking = addMsg('thinking...', 'ai thinking');
+    var thinking = addMsg('', 'ai thinking');
+    thinking.setAttribute('aria-label', 'Tello is typing');
+    thinking.innerHTML = '<span class="dots"><i></i><i></i><i></i></span>';
     fetch(WORKER_URL, {
       method: 'POST',
       headers: {'Content-Type':'application/json'},

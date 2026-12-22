@@ -1,6 +1,6 @@
-# Nosy — the interview worker for runp8.com
+# Tello — the interview worker for runp8.com
 
-Nosy is the AI assistant in the `#interview` section of runp8.com. She answers
+Tello is the AI assistant in the `#interview` section of runp8.com. She answers
 recruiters' questions about Eli's verified work history, products, and
 technical experience. The chat on the page POSTs `{question, history}` to the
 Cloudflare Worker `interview-workerjs`.
@@ -37,4 +37,4 @@ The worker reads `env.ANTHROPIC_API_KEY` — the SecondRail customer key
 (`cust_bkj0zxhx`). It is set as a secret in the Cloudflare dashboard and is
 never in this repo. A script upload does not touch it. The worker calls the
 model through `https://secondrail.tello.live/v1/messages`, so a dead provider
-fails over instead of taking Nosy down.
+fails over instead of taking Tello down.
