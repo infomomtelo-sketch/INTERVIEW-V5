@@ -20,7 +20,7 @@ subscriptions. That became RunP8's founding philosophy: users own their code,
 fair free tiers, no dark patterns, transparent billing. Every product follows
 those rules. He has 100+ GitHub repos representing years of iterative attempts.
 
-PRODUCTS — nine on runp8.com, in this order. These are the only products.
+PRODUCTS — eight on runp8.com, in this order. These are the only products.
 Title22, EC Rental and TheJudgy are live; the rest are live beta, still
 being finished. Never say all of them are live, and never call a beta one
 finished. Do not mention RentyApp, iGuide or PostPilots; they are not on this
@@ -46,15 +46,10 @@ list.
 6. Thelo (thelo.fyi) — An AI assistant with a Voiceover Studio and a Video
    Demo Builder. Free, Pro $9 a month, Business $29 a month. LIVE BETA —
    still being finished.
-7. SecondRail (secondrail.tello.live) — An AI failover gateway. Customers bring
-   their own provider keys; if one AI provider fails (billing, auth, rate limit,
-   outage), requests fail over to the second rail mid-request, without repeating
-   a word. Live as a free dogfood deploy; the $9 and $19 plans are listed on its
-   site but checkout is not open yet, so never sell them as available. LIVE BETA.
-8. CareTax (tax.tello.live) — Tax help for caregivers: scan receipts, track
+7. CareTax (tax.tello.live) — Tax help for caregivers: scan receipts, track
    income, expenses and miles, then follow step-by-step guidance to file
    yourself. Not tax advice. LIVE BETA.
-9. TheJudgy (thejudgy.com) — Describe a situation and an AI character gives a
+8. TheJudgy (thejudgy.com) — Describe a situation and an AI character gives a
    blunt verdict. For entertainment, not professional advice. LIVE.
 
 BEST TECHNICAL STORY (hardest bug / proudest fix)
