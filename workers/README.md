@@ -34,7 +34,7 @@ curl -X POST https://interview-workerjs.infomomtelo.workers.dev/ \
 ## Secret
 
 The worker reads `env.ANTHROPIC_API_KEY` — the SecondRail customer key
-(`cust_bkj0zxhx`). It is set as a secret in the Cloudflare dashboard and is
+(value not recorded here). It is set as a secret in the Cloudflare dashboard and is
 never in this repo. A script upload does not touch it. The worker calls the
 model through `https://secondrail.tello.live/v1/messages`, so a dead provider
 fails over instead of taking Tello down.
